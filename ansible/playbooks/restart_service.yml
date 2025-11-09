@@ -1,0 +1,8 @@
+- name: Restart a service on on-prem host (example)
+  hosts: my_onprem_group
+  become: yes
+  tasks:
+    - name: Restart my-service
+      service:
+        name: my-service
+        state: restarted

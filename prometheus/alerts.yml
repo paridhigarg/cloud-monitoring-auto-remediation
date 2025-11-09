@@ -1,0 +1,11 @@
+groups:
+- name: ec2-health
+  rules:
+  - alert: HighCPUorUnhealthyInstance
+    expr: avg_over_time(node_cpu_seconds_total{mode="idle"}[5m]) < 0.1
+    for: 5m
+    labels:
+      severity: critical
+    annotations:
+      summary: "EC2 instance unhealthy"
+      description: "CPU idle < 10% for 5m. Consider reboot."

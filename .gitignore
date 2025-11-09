@@ -1,0 +1,10 @@
+# Terraform
+.terraform/
+*.tfstate*
+crash.log
+*.backup
+
+# Python/Java build artifacts
+target/
+*.log
+.DS_Store
